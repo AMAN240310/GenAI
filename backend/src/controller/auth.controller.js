@@ -1,7 +1,7 @@
 const userModel = require("../model/user.model")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
-import tokenblacklistModel from "../model/blacklist.model.js"
+const tokenblacklistModel =  require( "../model/blacklist.model.js")
 
 
 async function registerUserController(req, res){

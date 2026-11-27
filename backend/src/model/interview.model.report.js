@@ -13,7 +13,7 @@ const mongoose = require('mongoose');
 const techniclQuestionSchema = new mongoose.Schema({
 
      question : {
-        type : string ,
+        type : String ,
         required: [true , "TEchniocal question is required "]
      },
      intention : {
@@ -33,7 +33,7 @@ const techniclQuestionSchema = new mongoose.Schema({
 const BehaviourQuestionSchema = new mongoose.Schema({
 
      question : {
-        type : string ,
+        type : String ,
         required: [true , "TEchniocal question is required "]
      },
      intention : {
@@ -57,7 +57,7 @@ const SkillgapSchema = new mongoose.Schema({
      },
      severity:{
         type: String,
-        enum: ["low " , "medium " , "high"],
+        enum: ["low" , "medium" , "high"],
         required : [true , " Sevrity is required "]
      }
 
@@ -94,19 +94,21 @@ const IntervieReportSchema = new mongoose.Schema({
 
     },
     selfDescription : { 
-          type : string 
+          type : String 
     }, matchScore:{
         type:Number,
         min : 0,
-        maz : 100
+        max : 100
     },
     techniclQuestion:[techniclQuestionSchema],
-    behaioralQuestion: [behaioralQuestionSchema],
+    behaioralQuestion: [BehaviourQuestionSchema],
     preperationPlan: [PreperationPlanSchema],
-    skillGap: [SkillgapSchema]
-    // , {
-    //     timestamps:true
-    // }
+    skillGap: [SkillgapSchema],
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }, 
+    timestamps:true
      
 })
 
