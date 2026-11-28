@@ -54,13 +54,20 @@ export const useAuth = () =>{
     }
     
     useEffect(()=>{
+
     const getAndSetUser = async()=>{
+      try{
       const data = await getMe()
       setUser(data.user)
-      setLoading(false)
+      }catch(err){
+        console.log(err);
+      }finally{
+        setLoading(false)
+      }
     } 
 
     getAndSetUser()
+
   },[])
 
 
