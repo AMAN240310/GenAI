@@ -1,6 +1,11 @@
-import React from 'react'
+import React,{useState,useRef} from 'react'
+import { useInterview } from '../hooks/use.interview'
 
 const home = () => {
+   const {loading,generateReport} = useInterview()
+    const [jobDescription,setJobDescription] = useState("")
+    const [selfDescription,setSelfDescription] = useState("")
+    const resumeInputRef = useRef()
   return (
     <main className='flex flex-col items-center justify-center h-screen bg-gray-100'>
 

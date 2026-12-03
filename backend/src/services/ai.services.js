@@ -45,7 +45,8 @@ const interviewReportSchema = z.object({
         tasks:z.array(z.string()).describe("List of taks to be done on this calender")
     })).describe("A day- wise preperation plan for the academics to follow through the journey")
     
-
+    title:z.string().describe("the title of the job for which the interview report is genetated")
+     
 })
 
 
